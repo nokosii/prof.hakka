@@ -53,6 +53,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .p::after{content:"";position:absolute;left:14px;bottom:-6px;border:solid transparent;border-width:6px 6px 0;border-top-color:var(--bub)}
 .p b{background:var(--c);color:#fff;font-weight:500;font-size:13px;border-radius:5px;padding:3px 7px}
 .p i{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut);border-left:1px solid var(--line);padding:2px 4px 2px 8px}
+.p span{overflow:hidden;text-overflow:ellipsis}.p b,.p i{flex:none}
+.few .p b{display:none}.few .p{padding-left:10px;border-left:5px solid var(--c)}
+.num1 .p b,.num1 .p span{display:none}.num1 .p{padding:0;justify-content:center;border:0;background:var(--c)}.num1 .p i{border:0;padding:0 7px;color:#fff}.num1 .p::after{border-top-color:var(--c)}
+.num1 .dot{width:4px;height:4px;margin-left:-2px;top:27px}
 .p:hover,.p.on{z-index:3;background:light-dark(#fff3d9,#2c4a73)}
 .p:hover::after,.p.on::after{border-top-color:light-dark(#fff3d9,#2c4a73)}
 .p.dim{opacity:.22}
@@ -83,10 +87,18 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #card footer button{flex:1;min-height:44px;border:0;background:none;font-size:14px}
 #card footer button:hover{background:light-dark(#edf3fa,#22395a)}
 #card footer button:disabled{opacity:.4}
-#mini{position:relative;display:flex;gap:2px;height:44px;background:var(--bg);touch-action:none;cursor:pointer}
-#mini button{border:0;padding:0;background:var(--c);height:100%;color:#fff;font-size:13px;overflow:hidden;white-space:nowrap}
+#mini{position:relative;display:flex;height:44px;background:var(--bg);cursor:pointer;overflow:hidden;user-select:none;touch-action:pan-y}
+#mini button{border:0;box-shadow:inset -1px 0 #ffffff90;padding:0;background:var(--c);height:100%;color:#fff;font-size:13px;overflow:hidden;white-space:nowrap}
 #mini button:hover{filter:brightness(1.15)}
-#win{position:absolute;top:0;bottom:0;border:3px solid light-dark(#14263d,#fff);background:#ffffff38;pointer-events:none;border-radius:4px}
+#win{position:absolute;top:0;height:100%;border:3px solid light-dark(#14263d,#fff);background:#ffffff38;border-radius:4px;cursor:grab;touch-action:none}
+#win.hold{cursor:grabbing}
+#win:focus-visible{outline-offset:-6px}
+#win u{position:absolute;top:-3px;height:44px;width:22px;cursor:ew-resize;touch-action:none}
+#win u:first-child{left:-25px}#win u:last-child{right:-25px}
+#win.wide u:first-child{left:-12px}#win.wide u:last-child{right:-12px}
+#win u::after{content:"";position:absolute;top:10px;height:24px;width:8px;border-radius:4px;background:light-dark(#14263d,#fff);border:1px solid light-dark(#fff,#14263d)}
+#win u:first-child::after{right:1px}#win u:last-child::after{left:1px}
+#win.wide u:first-child::after{right:7px}#win.wide u:last-child::after{left:7px}
 #mini button{container-type:inline-size}
 @container(max-width:58px){#mini span{display:none}}
 </style>
@@ -142,7 +154,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <p>《客座教授！安烈炫》是講客廣播電臺的客語談話節目，由張維安、羅烈師、林本炫三位學者主持。節目用社會科學的方法談客家的歷史與認同，把學院裡的研究帶給一般聽眾，也鬆動大家對客家的刻板印象。</p>
 <div class="num"><div><b>52</b>2024 年</div><div><b>52</b>2025 年</div><div><b>50</b>2026 年</div></div>
 <p>時間軸依播出日期排列，保留節目原始標題，收錄至 2026 年 12 月 14 日。</p>
-<p>左右拖曳河道，或點選河道下方的色帶或主題清單，就能跳到那段時間；點開泡泡可看單集簡介，並直接前往該集收聽。</p>
+<p>左右拖曳河道，或點選河道下方的色帶或主題清單，就能跳到那段時間。色帶上的黑框可以拖曳移動，拉左右兩側能看更長或更短的期間，按兩下還原；點開泡泡可看單集簡介，並直接前往該集收聽。</p>
 <p class="small">十五個學術主題分類為整理者歸納，非官方分類。各集簡介為本站依節目說明改寫，完整內容請以電臺頁面為準。</p>
 <p>資料來源：<br><a href="https://podcasts.apple.com/tw/podcast/id1724164177">Apple Podcasts 完整節目清單</a><br><a href="https://www.hakkaradio.org.tw/program/view/id/400/">講客廣播電臺</a></p></div>
 <div id="bars"></div>
@@ -351,33 +363,49 @@ let flip=false,px=14,pos=[],cur=-1,q='',card=null,stem=null,W=0,offX=0;
 const PAD=24,X=d=>PAD+(flip?D1-d:d-D0)*px;
 const names=E.map(e=>`${e[1].replaceAll('-','/')} EP${e[0]} ${e[3]}`),radio=e=>`https://www.hakkaradio.org.tw/program/play/id/400/audioId/${e[6]}`,apple=e=>`https://podcasts.apple.com/tw/podcast/id1724164177?i=${e[7]}`;
 
-track.innerHTML=E.map((e,i)=>`<button class="p" data-i="${i}" style="--c:${T[e[2]][3]}" aria-label="${esc(names[i])}"><b>${T[e[2]][2]}</b>${esc(e[3])}<i>${e[0]}</i></button>`).join('')+'<div class="axis" id="axis"></div>';
+track.innerHTML=E.map((e,i)=>`<button class="p" data-i="${i}" style="--c:${T[e[2]][3]}" aria-label="${esc(names[i])}"><b>${T[e[2]][2]}</b><span>${esc(e[3])}</span><i>${e[0]}</i></button>`).join('')+'<div class="axis" id="axis"></div>';
 const B=[...track.querySelectorAll('.p')];
 
+let base=14,want=0,pxMin=1,pxMax=40,nat=null; // want：使用者拉黑框選定的比例，0 為預設
 function layout(){
-  const H=stage.clientHeight,rowH=50,n=Math.max(3,Math.floor((H-62-78)/rowH)),w=B.map(b=>b.offsetWidth);
+  const H=stage.clientHeight,rowH=50,n=Math.max(3,Math.floor((H-62-78)/rowH)),view=river.clientWidth;
+  if(!nat){track.className='';track.style.removeProperty('--mw');B.forEach(b=>b.style.maxWidth='');nat=B.map(b=>b.offsetWidth)}
+  let w=nat;
   const order=E.map((_,i)=>i);if(flip)order.reverse();
   const top0=16;
   // 放寬時間比例，直到每個泡泡都能放在自己的播出日期上
-  for(px=9;px<60;px+=.5){
-    const end=Array(n).fill(-1e9);let ok=true,last=0;
+  const place=()=>{
+    const end=Array(n).fill(-1e9);let last=0;
     for(const[k,i]of order.entries()){
       const x=X(day(E[i][1])),free=[];
-      for(let r=0;r<n;r++)if(end[r]+14<=x)free.push(r);
-      if(!free.length){ok=false;break}
+      for(let r=0;r<n;r++)if(end[r]+13<=x)free.push(r);
+      if(!free.length)return false;
       const c=free.filter(r=>Math.abs(r-last)>1),f=c.length?c:free,r=f[(k*7+3)%f.length];
       end[r]=x+w[i];last=r;pos[i]={x,y:top0+r*rowH,w:w[i]};
     }
-    if(ok)break;
+    return true;
+  };
+  for(px=9;px<60&&!place();px+=.5);
+  base=px;
+  pxMin=Math.max(60/(n*7),(view-PAD*2)/(D1-D0+1));pxMax=Math.max(base,view/28);
+  let cap=0;
+  if(want){
+    px=want=Math.max(pxMin,Math.min(pxMax,want));
+    // 時間範圍拉寬後空間變少：依序縮短標題、收起主題標籤、只留集數
+    if(px<base){cap=Math.floor(n*7*px-14);w=nat.map(v=>Math.min(v,cap))}
+    place();
   }
-  W=Math.max(PAD*2+(D1-D0)*px,...pos.map(p=>p.x+p.w+PAD));
+  track.className=cap&&cap<110?'num1':cap&&cap<190?'few':'';
+  B.forEach(b=>b.style.maxWidth=cap?cap+'px':'');
+  W=Math.max(PAD*2+(D1-D0)*px,...(px<=pxMin*1.02?[view]:pos.map(p=>p.x+p.w+PAD)));
   track.style.width=W+'px';
   B.forEach((b,i)=>{b.style.left=pos[i].x-14+'px';b.style.top=pos[i].y+'px'});
   let a='';
   T.forEach((t,k)=>{const s=E.filter(e=>e[2]==k),d0=day(s[0][1]),d1=k+1<T.length?day(E.find(e=>e[2]==k+1)[1]):D1+1;
     const x0=Math.min(X(d0),X(d1)),x1=Math.max(X(d0),X(d1));a+=`<div class="th" style="--c:${t[3]};left:${x0}px;width:${x1-x0}px"><span>${t[1]}</span></div>`});
-  for(let y=2024;y<2027;y++)for(let m=1;m<13;m++){const d=flip?Date.UTC(y,m,1)/864e5:Date.UTC(y,m-1,1)/864e5;
-    a+=`<div class="mo${m==(flip?12:1)?' y':''}" style="left:${X(d)}px">${m==(flip?12:1)?y+' 年 ':''}${m} 月</div>`}
+  const step=px*30<46?3:1;
+  for(let y=2024;y<2027;y++)for(let m=1;m<13;m++){if((flip?12-m:m-1)%step)continue;const d=flip?Date.UTC(y,m,1)/864e5:Date.UTC(y,m-1,1)/864e5;
+    a+=`<div class="mo${m==(flip?12:1)?' y':''}" style="left:${X(d)}px">${m!=(flip?12:1)?m+' 月':step==1&&px*30<92?y:`${y} 年 ${m} 月`}</div>`}
   E.forEach(e=>a+=`<div class="dot" style="left:${X(day(e[1]))}px"></div>`);
   $('axis').innerHTML=a;
 }
@@ -389,7 +417,8 @@ function onScroll(){
   const c=new Date(centre()*864e5),y=c.getUTCFullYear();
   $('now').textContent=`${y} 年 ${c.getUTCMonth()+1} 月`;
   document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-current',b.dataset.y==y));
-  $('win').style.left=s/river.scrollWidth*100+'%';$('win').style.width=river.clientWidth/river.scrollWidth*100+'%';
+  const N=D1-D0+1,a=Math.max(0,(s-PAD)/px/N),z=Math.min(1,(s+river.clientWidth-PAD)/px/N),wn=$('win');
+  wn.style.left=a*100+'%';wn.style.width=(z-a)*100+'%';wn.classList.toggle('wide',(z-a)*$('mini').clientWidth>56);wn.setAttribute('aria-valuenow',Math.round((a+z)*50));wn.setAttribute('aria-valuetext',`${$('now').textContent}，顯示約 ${Math.max(1,Math.round((z-a)*N/30.4))} 個月`);
   $('prev').disabled=s<2;$('next').disabled=s>max-2;
 }
 let tick=0;river.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(onScroll)});
@@ -432,9 +461,30 @@ const first=f=>{const s=E.map((e,i)=>i).filter(i=>f(E[i]));return flip?s[s.lengt
 const jump=i=>{close();move(pos[i].x-PAD-14)};
 $('years').innerHTML=[2024,2025,2026].map(y=>`<button data-y="${y}">${y}</button>`).join('');
 $('years').onclick=e=>{const y=e.target.dataset.y;if(y)jump(first(e=>e[1].startsWith(y)))};
+const start=k=>k?day(E.find(e=>e[2]==k)[1]):D0,span=k=>(k+1<T.length?start(k+1):D1+1)-start(k);
 function mini(){const o=T.map((_,k)=>k);if(flip)o.reverse();
-  $('mini').innerHTML=o.map(k=>`<button data-t="${k}" title="${T[k][1]}" aria-label="${T[k][1]}" style="--c:${T[k][3]};flex:${E.filter(e=>e[2]==k).length} 1 0"><span>${T[k][2]}</span></button>`).join('')+'<div id="win"></div>'}
-$('mini').onclick=e=>{const b=e.target.closest('[data-t]');if(b)jump(first(e=>e[2]==b.dataset.t))};
+  $('mini').innerHTML=o.map(k=>`<button data-t="${k}" title="${T[k][1]}" aria-label="${T[k][1]}" style="--c:${T[k][3]};flex:${span(k)} 1 0"><span>${T[k][2]}</span></button>`).join('')+'<div id="win" role="slider" tabindex="0" aria-label="目前顯示的時間範圍，方向鍵移動，Shift 加方向鍵調整寬度" aria-valuemin="0" aria-valuemax="100" title="拖曳移動，拉兩側調整寬度，按兩下還原"><u></u><u></u></div>'}
+// 拖曳黑框：中間移動、兩側改變寬度（對側邊緣不動）
+let grab=null,gx=0,gf=0,slid=false;
+const setPx=(v,edge,side)=>{ // edge：要固定的那一側在整條時間軸上的天數位置
+  want=v;layout();const x=PAD+edge*px;move(side>0?x:x-river.clientWidth,false);onScroll()};
+$('mini').addEventListener('pointerdown',e=>{
+  slid=false;const wn=$('win');if(e.button)return; // 色帶上任何地方都能拖著黑框走
+  const m=$('mini').getBoundingClientRect(),r=wn.getBoundingClientRect(),N=D1-D0+1,d=x=>(x-m.left)/m.width*N;
+  grab={side:e.target==wn.firstChild?-1:e.target==wn.lastChild?1:0,x:e.clientX,s:river.scrollLeft,l:d(r.left),r:d(r.right),k:N/m.width};
+  if(wn.contains(e.target)){wn.setPointerCapture(e.pointerId);wn.classList.add('hold')}});
+$('mini').addEventListener('pointermove',e=>{
+  if(!grab)return;gx=e.clientX-grab.x;if(!slid&&Math.abs(gx)<3)return;if(!slid){slid=true;close();const wn=$('win');wn.setPointerCapture(e.pointerId);wn.classList.add('hold')}
+  cancelAnimationFrame(gf);const g=grab,x=gx;gf=requestAnimationFrame(()=>{
+    if(!g.side)return move(g.s+x*g.k*px,false);
+    const N=D1-D0+1,days=Math.max(1,g.side>0?Math.min(N,g.r+x*g.k)-g.l:g.r-Math.max(0,g.l+x*g.k));setPx(river.clientWidth/days,g.side>0?g.l:g.r,g.side)})});
+const drop=()=>{grab=null;$('win').classList.remove('hold')};
+$('mini').addEventListener('pointerup',drop);$('mini').addEventListener('pointercancel',drop);addEventListener('pointerup',drop);
+const zoom=f=>{const d=centre();close();want=f?px*f:0;layout();move(X(d)-river.clientWidth/2,false);onScroll()};
+$('mini').ondblclick=e=>{if($('win').contains(e.target))zoom(0)};
+$('mini').onkeydown=e=>{if(e.target.id!='win')return;const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;e.preventDefault();
+  if(e.shiftKey)zoom(k>0?1/1.25:1.25);else move(river.scrollLeft+k*river.clientWidth*.2,false)};
+$('mini').onclick=e=>{if(slid){slid=false;return}const b=e.target.closest('[data-t]');if(b)jump(first(e=>e[2]==b.dataset.t))};
 const nums='一二三四五六七八九十'.split(''),big=Math.max(...T.map((_,k)=>E.filter(e=>e[2]==k).length));
 $('bars').innerHTML=[2024,2025,2026].map(y=>`<h3>${y} 年</h3>`+T.map((t,k)=>{if(t[0]!=y)return'';const n=E.filter(e=>e[2]==k).length;return`<button data-t="${k}" style="--c:${t[3]}"><span>${t[1]}</span><i style="width:${n/big*100}%"></i><em>${n} 集</em></button>`}).join('')).join('');
 $('bars').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;stage.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});jump(first(e=>e[2]==b.dataset.t))};
@@ -455,6 +505,6 @@ fromHash();addEventListener('hashchange',fromHash);
 function redo(){const d=centre(),c=cur,start=river.scrollLeft<2;close();layout();c>=0?open(c,false):move(start?0:X(d)-river.clientWidth/2,false);onScroll()}
 let lw=stage.clientWidth,lh=stage.clientHeight,tm;
 const ro=new ResizeObserver(()=>{if(stage.clientWidth==lw&&Math.abs(stage.clientHeight-lh)<60)return;lw=stage.clientWidth;lh=stage.clientHeight;clearTimeout(tm);tm=setTimeout(redo,120)});ro.observe(stage);
-document.fonts?.ready.then(redo);
+document.fonts?.ready.then(()=>{nat=null;redo()});
 }</script>
 </body></html>
