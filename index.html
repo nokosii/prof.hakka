@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客座教授安烈炫時間軸</title>
+<meta name="description" content="講客廣播電臺《客座教授！安烈炫》2024 至 2026 年 154 集節目的橫向時間軸，附單集簡介與收聽連結。">
+<meta property="og:title" content="客座教授安烈炫時間軸">
+<meta property="og:description" content="三位客家學者、154 集客家知識，一條可以拖曳的時間軸。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1c30);--ink:light-dark(#14263d,#e9f0f8);--mut:light-dark(#4c5f76,#a9bbd0);--line:light-dark(#cbd8e6,#2c4260);--blue:light-dark(#164a86,#12325c);--fruit:light-dark(#c4481a,#ff9a62);--bub:light-dark(#fff,#1b2f4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2{font-family:"LXGW WenKai TC","Noto Sans TC",serif;line-height:1.15;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb35c;outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.top .w{max-width:none;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-block:12px}
+.top h1{font-size:clamp(24px,3vw,34px);margin-right:auto}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctl button{min-height:44px;padding:0 14px;border:1px solid #ffffff66;border-radius:22px;background:none;color:#fff}
+.ctl button:hover{background:#ffffff22}
+.ctl button[aria-current=true]{background:#fff;color:#164a86;font-weight:700;border-color:#fff}
+.find{display:flex;align-items:center;background:#fff;color:#14263d;border-radius:22px;padding-left:16px;flex:0 1 300px}
+.find input{border:0;background:none;height:44px;flex:1;width:100%;font-size:16px;outline:0}
+.find:focus-within{outline:3px solid #ffb35c;outline-offset:2px}
+.find input::placeholder{color:#5a6b80}
+.find output{font-size:14px;white-space:nowrap;padding:0 6px}
+.find button{border:0;background:none;height:44px;min-width:44px;border-radius:22px}
+@media(max-width:600px){.top h1{flex-basis:100%}.find{flex:1 1 100%}.ctl button{padding:0 11px}}
+</style>
+<header class="top"><div class="w">
+<h1>客座教授安烈炫</h1>
+<div class="ctl" id="years"></div>
+<div class="ctl"><button id="flip" aria-pressed="false">改為由新到舊</button></div>
+<form class="find" id="find" role="search"><input id="q" type="search" placeholder="搜尋節目、簡介或主持人" aria-label="搜尋節目、簡介或主持人" autocomplete="off"><output id="hits" aria-live="polite"></output><button aria-label="跳到下一個符合的節目">↵</button></form>
+</div></header>
+
+<style>
+.stage{position:relative;height:clamp(440px,66svh,720px);overflow:hidden;background:light-dark(#2f7cc4,#0a1a33)}
+.scene{position:absolute;inset:0;pointer-events:none}
+.scene svg{position:absolute;bottom:0;left:0;height:100%;width:max(170%,1500px);will-change:transform}
+#river{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;cursor:grab;scrollbar-width:none}
+#river::-webkit-scrollbar{display:none}
+#river.drag{cursor:grabbing;user-select:none}
+#track{position:relative;height:100%}
+.p{position:absolute;display:flex;align-items:center;height:38px;padding:0 5px 0 5px;gap:8px;border:0;border-radius:8px;background:var(--bub);color:var(--ink);white-space:nowrap;font-size:15px;box-shadow:0 2px 0 #0b1f3a40;transition:opacity .2s}
+.p::after{content:"";position:absolute;left:14px;bottom:-6px;border:solid transparent;border-width:6px 6px 0;border-top-color:var(--bub)}
+.p b{background:var(--c);color:#fff;font-weight:500;font-size:13px;border-radius:5px;padding:3px 7px}
+.p i{font-style:normal;font-size:13px;font-variant-numeric:tabular-nums;color:var(--mut);border-left:1px solid var(--line);padding:2px 4px 2px 8px}
+.p:hover,.p.on{z-index:3;background:light-dark(#fff3d9,#2c4a73)}
+.p:hover::after,.p.on::after{border-top-color:light-dark(#fff3d9,#2c4a73)}
+.p.dim{opacity:.22}
+.stem{position:absolute;width:0;border-left:2px dotted #fff;bottom:62px;z-index:2;pointer-events:none}
+.axis{position:absolute;left:0;right:0;bottom:0;height:62px;background:light-dark(#0f3769f2,#071326f2);color:#fff}
+.mo{position:absolute;top:32px;height:30px;border-left:1px solid #ffffff55;padding-left:7px;font-size:14px;line-height:30px;white-space:nowrap}
+.mo.y{border-left:3px solid #ffb35c;font-weight:700}
+.th{position:absolute;top:0;height:28px;background:var(--c);font-size:14px;line-height:28px}
+.th span{position:sticky;left:0;display:inline-block;max-width:100%;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.dot{position:absolute;top:25px;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#fff}
+.go{position:absolute;bottom:76px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#164a86;font-size:22px;box-shadow:0 2px 0 #0b1f3a55;z-index:4}
+.go:disabled{opacity:.35;cursor:default}
+#prev{left:14px}#next{right:14px}
+#now{position:absolute;left:50%;transform:translateX(-50%);bottom:80px;background:#0b2a52d9;color:#fff;border-radius:20px;padding:6px 18px;font-weight:700;white-space:nowrap;pointer-events:none;z-index:2}
+#card{position:absolute;width:min(350px,calc(100vw - 24px));background:light-dark(#fff,#16283f);border-radius:12px;box-shadow:0 10px 34px #04142b80;z-index:6;cursor:auto;overflow:hidden auto;max-height:calc(100% - 72px)}
+#card header{background:var(--c);color:#fff;padding:9px 6px 9px 16px;display:flex;align-items:center;font-size:14px;line-height:1.4}
+#card header span{flex:1}
+#card header button{border:0;background:none;color:#fff;width:44px;height:36px;font-size:20px}
+#card div{padding:14px 16px 6px}
+#card strong{display:block;font-size:18px;line-height:1.45}
+#card p{margin:6px 0 4px;color:var(--mut);font-size:14px}
+#card .in{color:var(--ink);font-size:15px;line-height:1.65;margin:8px 0 12px}
+#card nav{display:flex;align-items:center;gap:16px}
+#card a{color:var(--fruit);font-size:14px;line-height:40px}
+#card .play{background:light-dark(#c4481a,#b8401f);color:#fff;text-decoration:none;font-weight:700;border-radius:20px;padding:0 18px}
+#card .play:hover{filter:brightness(1.1)}
+#card footer{display:flex;border-top:1px solid var(--line);margin-top:8px}
+#card footer button{flex:1;min-height:44px;border:0;background:none;font-size:14px}
+#card footer button:hover{background:light-dark(#edf3fa,#22395a)}
+#card footer button:disabled{opacity:.4}
+#mini{position:relative;display:flex;gap:2px;height:44px;background:var(--bg);touch-action:none;cursor:pointer}
+#mini button{border:0;padding:0;background:var(--c);height:100%;color:#fff;font-size:13px;overflow:hidden;white-space:nowrap}
+#mini button:hover{filter:brightness(1.15)}
+#win{position:absolute;top:0;bottom:0;border:3px solid light-dark(#14263d,#fff);background:#ffffff38;pointer-events:none;border-radius:4px}
+#mini button{container-type:inline-size}
+@container(max-width:58px){#mini span{display:none}}
+</style>
+<main>
+<section class="stage" id="stage" aria-label="節目時間軸">
+<div class="scene" aria-hidden="true">
+<svg id="s1" viewBox="0 0 2400 700" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="light-dark(#2a74bd,#081730)"/><stop offset="1" stop-color="light-dark(#a9d8ee,#23497a)"/></linearGradient></defs>
+<rect width="2400" height="700" fill="url(#g1)"/>
+<circle cx="1830" cy="170" r="62" fill="light-dark(#fff1cf,#f3ead2)"/>
+<path d="M0 470C180 380 300 330 460 400S760 300 930 350s260 90 420 10 330-60 480 20 330 10 570-50V700H0Z" fill="light-dark(#7db8d6,#1c3d68)"/></svg>
+<svg id="s2" viewBox="0 0 2400 700" preserveAspectRatio="xMidYMax slice">
+<path d="M0 520c200-90 380-70 560-10s330 30 520-40 380-20 560 40 420 40 760-60v250H0Z" fill="light-dark(#3d8f94,#14405a)"/>
+<path d="M0 590c260-60 520-50 800-20s520-40 820-30 520 40 780 0v160H0Z" fill="light-dark(#2c7566,#0f3140)"/></svg>
+<svg id="s3" viewBox="0 0 2400 700" preserveAspectRatio="xMidYMax slice">
+<defs>
+<g id="fl"><g fill="#fff"><ellipse cy="-9" rx="6" ry="9"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="4" fill="#d8452e"/></g>
+<g id="tree"><path d="M-9 0c4-60 0-90 3-150h13c2 60-2 90 6 150Z" fill="light-dark(#5c4636,#2a2430)"/><path d="M-120-150c-20-60 40-90 70-80 10-50 90-60 110-10 50-10 80 50 50 90 10 50-60 60-90 40-40 30-150 20-140-40Z" fill="light-dark(#2f7d4a,#14463f)"/><path d="M-110-140c20 50 90 40 130 20 40 20 90 0 94-34 20 50-50 66-86 44-40 30-150 20-138-30Z" fill="light-dark(#1f5f3c,#0d3330)"/><use href="#fl" x="-80" y="-170"/><use href="#fl" x="-40" y="-205"/><use href="#fl" x="5" y="-235"/><use href="#fl" x="50" y="-200"/><use href="#fl" x="85" y="-165"/><use href="#fl" x="20" y="-170"/><use href="#fl" x="-30" y="-150"/></g>
+<g id="house">
+<path d="M-90-62h180V0H-90Z" fill="light-dark(#fbf4e6,#c9bfae)"/><path d="M-90-20h180V0H-90Z" fill="light-dark(#b4532f,#6f3527)"/>
+<path d="M-108-62q14-4 22-46 86 12 172 0 8 42 22 46Z" fill="light-dark(#8f3b26,#4f2522)"/><path d="M-94-108q94 16 188 0l8-10q-102 18-204 0Z" fill="light-dark(#5f2519,#33181a)"/>
+<path d="M-17-48h34V0h-34Z" fill="light-dark(#1d4f87,#ffcf7d)"/><path d="M-1-48h2V0h-2Z" fill="#14263d"/><path d="M-24-58h48v8h-48Z" fill="#c4281e"/>
+<path d="M-68-46h26v20h-26zM42-46h26v20H42Z" fill="light-dark(#3a5a78,#ffcf7d)"/><path d="M-59-46v20M-50-46v20M51-46v20M60-46v20" stroke="light-dark(#fbf4e6,#6f3527)" stroke-width="2"/></g>
+</defs>
+<path d="M0 640c300-40 600-40 900-24s700-20 1000-16 350 20 500 0v100H0Z" fill="light-dark(#57a05a,#164a44)"/>
+<g id="farm"><use href="#tree" x="250" y="640"/>
+<use href="#house" transform="translate(560 628) scale(1.25)"/><use href="#house" transform="translate(400 642) scale(.85)"/><use href="#house" transform="translate(720 642) scale(.85)"/>
+<use href="#tree" transform="translate(890 640) scale(.8)"/></g>
+<use href="#farm" x="1180" y="-6"/>
+</svg></div>
+<div id="river" tabindex="0" aria-label="左右捲動瀏覽 154 集節目"><div id="track"></div></div>
+<button class="go" id="prev" aria-label="往左一頁">←</button><div id="now"></div><button class="go" id="next" aria-label="往右一頁">→</button>
+</section>
+<nav id="mini" aria-label="全部節目縮圖，點選主題可跳轉"></nav>
+
+<style>
+.dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(28px,5vw,72px);padding-block:clamp(32px,5vw,60px)}
+.dash h2,.years h2{font-size:clamp(26px,3vw,36px)}
+.dash p{margin:14px 0}
+.num{display:flex;gap:26px;margin:18px 0}.num div{font-size:14px;color:var(--mut)}.num b{display:block;font-size:40px;line-height:1.1;color:var(--fruit);font-variant-numeric:tabular-nums}
+.dash a{color:var(--fruit)}
+.small{font-size:14px;color:var(--mut)}
+#bars button{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 3.2em;gap:12px;align-items:center;width:100%;min-height:44px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:5px 4px;font-size:15px;line-height:1.4}
+#bars button:hover{background:light-dark(#edf3fa,#182c47)}
+#bars i{height:16px;background:var(--c);border-radius:0 8px 8px 0}
+#bars em{font-style:normal;text-align:right;white-space:nowrap}
+#bars h3{margin:22px 0 4px;font-size:17px}#bars h3:first-child{margin-top:0}
+@media(max-width:820px){.dash{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){#bars button{grid-template-columns:minmax(0,1fr) 3em}#bars i{grid-row:2;grid-column:1/3;height:8px}}
+</style>
+<section class="w dash">
+<div><h2>三位客家學者，154 集客家知識</h2>
+<p>《客座教授！安烈炫》是講客廣播電臺的客語談話節目，由張維安、羅烈師、林本炫三位學者主持。節目用社會科學的方法談客家的歷史與認同，把學院裡的研究帶給一般聽眾，也鬆動大家對客家的刻板印象。</p>
+<div class="num"><div><b>52</b>2024 年</div><div><b>52</b>2025 年</div><div><b>50</b>2026 年</div></div>
+<p>時間軸依播出日期排列，保留節目原始標題，收錄至 2026 年 12 月 14 日。</p>
+<p>左右拖曳河道，或點選河道下方的色帶或主題清單，就能跳到那段時間；點開泡泡可看單集簡介，並直接前往該集收聽。</p>
+<p class="small">十五個學術主題分類為整理者歸納，非官方分類。各集簡介為本站依節目說明改寫，完整內容請以電臺頁面為準。</p>
+<p>資料來源：<br><a href="https://podcasts.apple.com/tw/podcast/id1724164177">Apple Podcasts 完整節目清單</a><br><a href="https://www.hakkaradio.org.tw/program/view/id/400/">講客廣播電臺</a></p></div>
+<div id="bars"></div>
+</section>
+
+<style>
+.years{background:var(--blue);color:#fff;padding-block:clamp(32px,5vw,60px)}
+.years ol{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.years li{border-top:3px solid #ffb35c;padding-top:14px}
+.years b{font-size:32px;line-height:1.1;display:block}.years strong{display:block;font-size:19px;margin:6px 0 8px;line-height:1.4}
+.years p{margin:0}
+@media(max-width:700px){.years ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="years"><div class="w"><h2>三年節目知識發展脈絡</h2><ol>
+<li><b>2024</b><strong>客家知識的解構與重建</strong><p>客家形成、知識社會學、研究方法、社會運動、宗教信仰、語言復振。</p></li>
+<li><b>2025</b><strong>客家社會的比較與文化實踐</strong><p>全球移民、社區發展、原客關係、宗教文化、博物館與文化再現。</p></li>
+<li><b>2026</b><strong>客家研究的學術史與知識譜系</strong><p>臺灣學者、日本學者、西方學者、全球客家研究與理論發展。</p></li>
+</ol></div></section>
+</main>
+<script>{
+// 主題：[年, 完整名稱, 泡泡標籤, 顏色]
+// 節目：[集數, 日期, 主題索引, 名稱, 簡介, 主持, 講客電臺 audioId, Apple Podcasts 單集 id]
+const T=[
+[2024, "客家知識、族群記憶與客家形成", "客家形成", "#b8401f"],
+[2024, "客家研究方法論", "研究方法", "#1f6f78"],
+[2024, "客家社會運動與文化公民權", "社會運動", "#7a3b8f"],
+[2024, "客家宗教、信仰與祭祀", "信仰祭祀", "#a8326a"],
+[2024, "客語流失、語言政策與復振", "語言復振", "#2f6b2f"],
+[2024, "年度回顧與展望", "年度回顧", "#6b5a1e"],
+[2025, "全球客家與跨國移民社會", "全球客家", "#1d5fa0"],
+[2025, "客家社區、地方創生與社會發展", "社區創生", "#8a4b14"],
+[2025, "原住民族與客家的歷史及族群關係", "原客關係", "#b02a37"],
+[2025, "客家宗教與文化實踐", "宗教實踐", "#5b4bb0"],
+[2025, "客家博物館與文化再現", "博物館", "#0f7265"],
+[2026, "臺灣客家研究學者及知識體系", "臺灣學者", "#a03d0e"],
+[2026, "日本客家研究與東亞學術視野", "日本學者", "#345c9c"],
+[2026, "西方人類學、社會學與客家研究", "西方學者", "#7d3c5c"],
+[2026, "全球客家研究、語言與跨國族群認同", "跨國認同", "#4b6a12"]
+];
+const E=[
+[1, "2024-01-05", 0, "客家知識來自族群記憶?!", "歷史事實與社會真實如何交織成客家知識？從族群記憶談起，思考我們為什麼相信、又如何看待這些知識。", "張維安", 68550, 1000640530961],
+[2, "2024-01-12", 0, "客家知識生成的社會脈絡", "客家的圖像是在特定政治經濟條件下浮現的。用知識社會學的眼光，看社會如何生成知識、知識又如何改變社會。", "羅烈師", 68910, 1000641405015],
+[3, "2024-01-19", 0, "客家北方漢人起源論及其發展", "整理「客家源自北方漢人」這套典範的主要說法，看它在民間與學界的影響，以及後來出現的反例與修正。", "林本炫", 69207, 1000642199060],
+[4, "2024-01-26", 0, "客家北方漢人起源論及其反思", "重新檢視北方漢人南遷說的漏洞，並追問把歷史上的「客戶」、流民等同於客家，是怎麼造成誤解的。", "張維安", 69512, 1000643058874],
+[5, "2024-02-02", 0, "客家北方漢人起源論的知識社會學分析", "北方漢人起源論為何曾經那麼有說服力？從漢人中心、血統觀念與族譜編寫，看時代價值怎樣左右學術主張。", "羅烈師", 69679, 1000643919319],
+[6, "2024-02-09", 0, "甲辰龍年：年節的常與非常", "從甲辰龍年聊起，分享三位主持人與東、西馬客家朋友的過年經驗，再談春節為何是不可少的神聖時間。", "林本炫", 70037, 1000644744782],
+[7, "2024-02-16", 0, "從客家源流到客家形成的典範移轉", "從追問「客家從哪裡來」，轉為探討「客家如何形成」。介紹本質論與建構論的差異，以及研究典範的轉變。", "張維安", 70342, 1000645562006],
+[8, "2024-02-23", 0, "南方中國之客家形成", "客家究竟何時形成？比較十九世紀說、明中葉說與南宋說等不同主張，以及各家學者的理論立場。", "羅烈師", 70642, 1000646588072],
+[9, "2024-03-01", 0, "晚清知識份子與客家中原論之形成", "晚清嘉應地區三代讀書人接力寫成「客家中原論」。他們相信血統源流，卻也成為客家族群形成的推手。", "張維安", 70999, 1000647651629],
+[10, "2024-03-08", 0, "西方傳教士與客家研究", "西方傳教士在客家地區傳教、調查與出版，許多後來熟悉的客家美德與北方源流說，早已出現在他們筆下。", "羅烈師", 71141, 1000648464781],
+[11, "2024-03-15", 0, "巴色差會在華南客庄", "巴色差會的傳教士怎樣走進華南客庄？他們的研究讓西方認識客家，也影響了羅香林的源流理論。", "張維安", 71603, 1000649304660],
+[12, "2024-03-22", 0, "巴色差會對客家的影響", "為了傳教，巴色差會替客話造文字、編工具書，也辦學校與醫院，留下許多原本沒有預期到的貢獻。", "羅烈師", 71886, 1000650108995],
+[13, "2024-03-29", 0, "崇正總會與南洋客屬總會", "香港崇正總會如何串起紐約、古巴、利物浦等地的客家社團？同場比較南洋客屬總會與各地客家公會的發展。", "林本炫", 72131, 1000650827110],
+[14, "2024-04-05", 0, "世界客屬懇親大會與世界台灣客家聯合會", "從香港崇正總會談到世界客屬懇親大會的政治態度與轉變，再看世界台灣客家聯合會如何發展起來。", "張維安", 72414, 1000651527992],
+[15, "2024-04-12", 0, "客家與台灣移墾社會", "十七世紀末，粵東移民原本春來冬返，後來才在桃竹苗與六堆定居。本集談臺灣客家聚居的起點。", "羅烈師", 72733, 1000652241826],
+[16, "2024-04-19", 0, "從祖籍認同轉向族群認同", "義民、粵人、客人，三種稱呼記錄了臺灣客家從祖籍認同走向族群認同的過程；「客家」一詞其實戰後才正式引入。", "張維安", 73130, 1000652959713],
+[17, "2024-04-26", 0, "臺灣客家的特殊性", "多種腔調在臺灣匯聚，原鄉也未必在深山。從人口、腔調與居住環境，重新認識臺灣客家的獨特之處。", "羅烈師", 73471, 1000653671836],
+[18, "2024-05-03", 0, "新个客家人", "鍾肇政在 1990 年提出「新个客家人」。本集回到那十年，看台灣客家的主體性如何確立，又如何與世界客家並存競合。", "林本炫", 73772, 1000654422065],
+[19, "2024-05-10", 0, "中原客家記憶的學習、壓縮與遺失", "中原記憶是學來的，也會被壓縮和遺忘。這段過程，反而替台灣客家意識騰出了生長的空間。", "張維安", 73980, 1000655158785],
+[20, "2024-05-17", 0, "本土運動與台灣客家意識的形成", "被迫失去的中原記憶曾讓客家人隱形，本土化運動卻讓這道空缺成為新台灣客家意識的起點。", "羅烈師", 74322, 1000655903611],
+[21, "2024-05-24", 1, "田野調查與客家研究", "田野調查不只是蒐集資料，更是學著從當地人的角度看世界。若研究者自己就是客家人，又會有什麼不同？", "張維安", 74676, 1000656624892],
+[22, "2024-05-31", 1, "敘事分析與客家研究", "受訪者說的話不等於現成的事實。介紹敘事分析如何解讀訪談，以及研究者與受訪者怎樣共同建構故事。", "羅烈師", 74970, 1000657394694],
+[23, "2024-06-07", 1, "社會調查與客家研究", "問卷、抽樣、統計推論到底在做什麼？說明量化與質性研究的差別，以及調查方法如何用於客家研究。", "林本炫", 75307, 1000658154415],
+[24, "2024-06-14", 1, "台灣客家人口調查的演進", "台灣有多少客家人，要怎麼算？回顧客委會成立後歷次人口調查，在抽樣設計與樣本配置上的演變。", "張維安", 75509, 1000659014029],
+[25, "2024-06-21", 1, "文獻方法與客家研究", "第一手文獻從哪裡來、怎麼讀、如何詮釋？談歷史學、人類學與社會學共同重視的研究功夫。", "羅烈師", 75868, 1000659745319],
+[26, "2024-06-28", 1, "語言學方法與客家研究", "以客語為例，從漢語歷史、客語特性與客語起源三個議題，認識語言學不同的研究取向。", "張維安", 76214, 1000660537496],
+[27, "2024-07-05", 1, "客家想像社群與研究方法", "散居各地的客家人在網路上相遇，也能形成「想像的共同體」。談數位科技對認同與文化保存的作用。", "羅烈師", 76429, 1000661227272],
+[28, "2024-07-12", 1, "東南亞客家研究的方法", "東南亞客家缺少完整的母體資料，該怎麼研究？以砂拉越劉善邦為例，看拉長時間後事件意義如何翻轉。", "林本炫", 76913, 1000662013832],
+[29, "2024-07-19", 1, "置身事內的客家研究取徑", "把客家當成研究對象，和帶著關懷做客家研究，有什麼不同？談研究者的族群經驗如何成為方法。", "張維安", 77163, 1000662732130],
+[30, "2024-07-26", 2, "客家社會運動的醞釀", "還我母語運動不是突然發生的。從 1970 年代的本土化、民主化到解嚴，理解客家社會運動的時代背景。", "羅烈師", 77532, 1000663420570],
+[31, "2024-08-02", 2, "還我母語大遊行及其影響", "1988 年的大遊行挑戰限制方言的廣電法規，也推動客家事務進入政府；隨之而來的，是誰能代表客家的爭論。", "張維安", 77769, 1000664121948],
+[32, "2024-08-09", 2, "客家事務法制化之成果與後續效應", "從客委會成立到《客家基本法》修訂，客家成為國家公共事務。政府做到了什麼，又有哪些事不能只靠政府？", "林本炫", 78030, 1000664811524],
+[33, "2024-08-16", 2, "客家運動與文化公民權", "語言、教育、傳播與歷史詮釋都是文化權利。本集談客家族群如何爭取與其他公民平等的文化公民權。", "羅烈師", 78380, 1000665613496],
+[34, "2024-08-23", 2, "「台語」命名的內涵及其爭議", "「台語」指的是哪些語言？從 2024 年文化部論壇外的抗議談起，說明各方主張，以及主持人自己的看法。", "林本炫", 78736, 1000666346938],
+[35, "2024-08-30", 3, "義民爺：信仰、地方社會與族群", "新埔枋寮義民廟如何成為北台灣最重要的客家信仰中心？從地方社會的參與，看祭典與神格的提升。", "羅烈師", 79082, 1000667309026],
+[36, "2024-09-06", 3, "義民爺祭典與文化意義", "走進農曆七月的義民節，認識請佛、誦經、大拜金山到普度的流程，並分辨義民祭與慶讚中元的不同。", "張維安", 79333, 1000668601745],
+[37, "2024-09-13", 3, "義民爺的神格", "義民爺是神，還是無主孤魂？從一段教科書引發的爭議出發，看不同族群的史觀如何影響神格的詮釋。", "林本炫", 79697, 1000669427563],
+[38, "2024-09-20", 3, "苗栗的義民信仰", "說到義民廟，不只有新埔枋寮。走訪苗栗境內的多座義民廟，看看各自的由來與不同的信仰內涵。", "張維安", 80004, 1000670156781],
+[39, "2024-09-27", 3, "神豬獻祭及其爭議", "神豬是義民節最受矚目、也最具爭議的一環。把它放回漢文化、在地產業與節慶的脈絡中重新思考。", "羅烈師", 80371, 1000671092796],
+[40, "2024-10-04", 3, "誰的記憶？誰的神？義民與台灣客家族群", "義民曾被貼上「不義之民」的標籤。本集與這類說法對話，重新思考義民和當代台灣客家的關係。", "林本炫", 80626, 1000671767776],
+[41, "2024-10-11", 3, "三山國王說：不要再誤會了啦！", "三山國王就等於客家信仰嗎？從地方社會與族群認同兩個層次，釐清客家民間信仰的共通與特殊。", "張維安", 80944, 1000672694810],
+[42, "2024-10-18", 3, "放心，伯公一定摎天公講！", "土地公信仰各地都有，客家的「伯公」又有何不同？從習俗、文化與祭祀組織，看見它的客家特色。", "羅烈師", 81255, 1000673559138],
+[43, "2024-10-25", 3, "正月來看媽祖戲！", "媽祖不是閩南人專屬的神明，在客庄同樣重要。透過正月媽祖戲，看客家與漢人文化的大同小異。", "林本炫", 81447, 1000674428783],
+[44, "2024-11-01", 3, "客家祖塔及其社會意義", "合族共用的祖塔是臺灣客家少見的特色。談它如何凝聚家族，又如何面對社會變遷與殯葬法規的限制。", "張維安", 81869, 1000675326704],
+[45, "2024-11-08", 4, "全球客話發展的趨勢", "全球化讓強勢語言更強，也壓縮了客話的使用空間。從國際視野看客語的流失與世代傳承危機。", "羅烈師", 82166, 1000676195776],
+[46, "2024-11-15", 4, "節節敗退但不肯認輸的台灣客語", "數據顯示客語能力逐代下降，但仍有年輕人努力學會。談危機意識、第二語言學習，以及保住客語的可能。", "林本炫", 82604, 1000677266368],
+[47, "2024-11-22", 4, "台灣客家人口的遷移和語言遺失", "離開客庄、搬進都市、與其他族群通婚，客語就容易中斷嗎？用具體資料分析遷移與語言流失的關係。", "張維安", 82810, 1000677884485],
+[48, "2024-11-29", 4, "國家語言發展法對客語有好處嗎？", "有了《國家語言發展法》，客語就能得救嗎？法律提供了機會，但仍需要客家社會自己積極參與。", "羅烈師", 83123, 1000678621948],
+[49, "2024-12-06", 4, "台灣母語友善環境下的客語發展趨勢", "政策與法制讓母語環境逐漸友善，客語流失也似乎趨緩。看看「友善環境」包含什麼，還缺少什麼。", "林本炫", 83453, 1000679460276],
+[50, "2024-12-13", 4, "客語復甦的社會基礎", "投入多年，客語能力為何仍在下滑？本集把目光從教材與努力程度，轉向更根本的社會基礎。", "張維安", 83649, 1000680250507],
+[51, "2024-12-20", 5, "客座教授安烈炫2024年度回顧", "三位主持人同場回顧第一年：談節目的緣起、多腔調播音的挑戰，以及如何鬆動客家文化的刻板印象。", "張維安、羅烈師、林本炫", 84046, 1000681111796],
+[52, "2024-12-27", 5, "邁向2025年，繼續拉近客家與大眾的距離。", "節目播滿一年，預告 2025 年將走向全球客家、宗教信仰、社區與文化再現，並改到每週一晚間播出。", "林本炫", 84379, 1000681845216],
+[53, "2025-01-06", 6, "客家人為什麼離開中國？", "客家遷徙並非獨一無二的命運。把它放進大航海時代以來的世界勞動市場，重新理解人們為何離鄉。", "張維安", 84766, 1000682857492],
+[54, "2025-01-13", 6, "錫礦與客家", "一種金屬牽動了一群人的命運。看馬來半島的錫礦如何吸引華人前來，並形成具有當地特色的客家社會。", "羅烈師", 85103, 1000683771283],
+[55, "2025-01-20", 6, "東馬客家", "沙巴與砂拉越在英國人治理下有計畫地引進華人。談東馬的歷史，以及以鄉居為主的客家生活。", "林本炫", 85435, 1000684683363],
+[56, "2025-01-27", 6, "新加坡客家", "新加坡是東南亞的航運樞紐，也因此孕育出跨越地域的客家組織。認識南洋客屬總會與這座城市的關係。", "羅烈師", 85665, 1000685638687],
+[57, "2025-02-03", 6, "印尼西加里曼丹客家", "羅芳伯與蘭芳公司真的建立過「共和國」嗎？走進西加里曼丹的淘金歷史，重看這個流傳已久的故事。", "張維安", 85666, 1000688501390],
+[58, "2025-02-10", 6, "刪減客委會預算對客家發展的傷害", "2025 年初客委會預算遭刪減與凍結。主持人說明對客家政策的影響，並評論客家籍立委在其中的角色。", "林本炫", 86271, 1000690818294],
+[59, "2025-02-17", 6, "印尼邦加－勿里洞客家", "在印尼邦加與勿里洞，梅縣客話至今仍很重要。認識當地客家移民，以及錫礦、燕窩與胡椒等產業。", "羅烈師", 86578, 1000693012481],
+[60, "2025-02-24", 6, "客家人在越南：遷徙、組織與信仰", "從崇正總會、客家會館到各式廟宇，看越南客家人如何組織社群，又如何與當地文化相互融合。", "張維安", 86892, 1000695505804],
+[61, "2025-03-03", 6, "泰國客家的經濟、社會與政治", "隨著泰國走向民主化，客家人逐漸融入主流社會。本集談他們的經濟、政治參與，以及信仰和社團。", "羅烈師", 87217, 1000697370200],
+[62, "2025-03-10", 6, "邁向後客家話時代的日本客家", "日本沒有客家村，社群靠人際網絡維繫。這群以專業移民為主的客家人，或許預示了客家未來的樣貌。", "張維安", 87563, 1000698674933],
+[63, "2025-03-17", 6, "大溪地客家：歷史、文化與族群互動", "從廣東遠赴南太平洋的大溪地，客家人如何落地生根？談產業、信仰、族群互動與再次移民。", "羅烈師", 87816, 1000699489965],
+[64, "2025-03-24", 6, "天堂原鄉的客家：模里西斯", "印度洋島國模里西斯的客家人，靠會館、關帝廟與賒帳的「紅冊子」維繫社群，也走進了國家的歷史。", "張維安", 88093, 1000700587244],
+[65, "2025-03-31", 6, "克里奧客家性：加勒比客家的流離", "從契約勞工到經商，加勒比海的客家人在多元文化中混融出新的樣貌，也就是「克里奧客家性」。", "羅烈師", 88370, 1000701568442],
+[66, "2025-04-07", 6, "推動雷鬼音樂的客家：牙買加客家移民與再移民", "客家人在牙買加從種植園走向零售業，也與雷鬼音樂結下緣分。看一段離散、適應與再移民的故事。", "林本炫", 88643, 1000702511992],
+[67, "2025-04-14", 6, "夏威夷王國的客家：巴色會與客家基督徒", "戰亂與糖業把客家人帶到夏威夷。本集聚焦其中的基督徒，以及巴色會在遷徙過程中扮演的角色。", "張維安", 88914, 1000703452172],
+[68, "2025-04-21", 7, "社區營造從頭說起", "社區營造不只是從日本學來的觀念。從清代地方治理到戰後的全球化影響，重看臺灣社區的來歷。", "羅烈師", 89198, 1000704295229],
+[69, "2025-04-28", 7, "誰在「做社區」？", "從 1994 年的社區總體營造到今日的 4.0，政策一路轉型。究竟是誰在參與、又是誰在「做社區」？", "張維安", 89512, 1000705350931],
+[70, "2025-05-05", 7, "客家文化生活環境營造的最後一哩路", "營造空間，最終是為了造就人。客庄最需要的，是既懂建築又懂在地文化的第三部門。", "林本炫", 89773, 1000706461174],
+[71, "2025-05-12", 7, "長照早療與客家", "高齡化與城鄉差距同時壓在客庄肩上。本集從老人長照與孩童早療，談客家社區的照顧課題。", "羅烈師", 90052, 1000708223813],
+[72, "2025-05-19", 7, "客家客庄節慶與文藝復興", "政府投入地方節慶，可能放大它的意義，也可能削弱地方自主。看客庄節慶如何在兩者之間拿捏。", "張維安", 90344, 1000709117186],
+[73, "2025-05-26", 7, "地方創生與青年返鄉", "社造談認同，地方創生更重視工作與人口。青年要能返鄉，需要什麼樣的條件與支持？", "羅烈師", 90592, 1000710020971],
+[74, "2025-06-02", 7, "客庄新住民與社會互動", "新住民正在改變客庄的人口與日常。從教育、醫療到客越雙語幼兒園，看見適應的困難與共融的可能。", "林本炫", 90842, 1000710861959],
+[75, "2025-06-09", 7, "以社區為基礎的客語復甦", "語言要活在日常裡，不能只靠課堂。從全球瀕危語言經驗，談家庭與社區如何帶動客語復甦。", "張維安", 91170, 1000712238924],
+[76, "2025-06-16", 7, "社區經濟為基礎的客庄發展", "文化導覽、共食與合作社也是一種經濟。看社區經濟如何兼顧生活需求、人情連結與文化自信。", "羅烈師", 91376, 1000713083492],
+[77, "2025-06-23", 7, "用族群網絡編織的都會客家", "都會裡沒有傳統庄頭，客家人靠什麼相連？從人際網絡、儀式到線上社群，認識不受地理限制的客家社區。", "張維安", 91652, 1000714176554],
+[78, "2025-06-30", 8, "竹塹社的分與合", "竹塹社七姓各自發展出客家式宗族，卻仍以采田福地維繫共同體。看道卡斯族人如何分中有合。", "羅烈師", 91926, 1000715129181],
+[79, "2025-07-07", 8, "逆寫客家移墾史", "「開山打林」的另一面，是原住民族失去生存領域。本集邀請聽眾換個位置，重寫客家移墾的歷史。", "張維安", 92221, 1000716268522],
+[80, "2025-07-14", 8, "兩則原客故事：雅優圳與羅成斷指", "浪漫大道原本是原住民的小徑。透過大湖雅優圳與獅潭羅成斷指的傳說，重看原客相遇的故事。", "羅烈師", 92471, 1000717167788],
+[81, "2025-07-21", 8, "建構原住民與客家的共講歷史", "從梁廷毓的《噤聲之界》出發，傾聽北臺灣淺山被隱藏的暴力記憶，思考原客如何一起講述歷史。", "張維安", 92616, 1000718298631],
+[82, "2025-07-28", 8, "誰的孩子？原住民與客家的收養關係", "不少客家孩子曾被原住民家庭收養，有人後來還成為部落頭目。血緣與成長經驗，哪個決定「我是誰」？", "林本炫", 93028, 1000719485561],
+[83, "2025-08-04", 8, "他們的婚姻，台灣的故事：原住民與客家人的共同生活史", "原客通婚的原因很多，有利益、有安全考量，也有真情。看後代的認同如何隨時代與政策改變。", "張維安", 93300, 1000720584293],
+[84, "2025-08-11", 8, "原客籃球比賽", "不是原住民隊對客家隊，而是兩族青少年同隊打球。認識這項三對三籃賽，以及它促進交流的用意。", "羅烈師", 93570, 1000721501499],
+[85, "2025-08-18", 8, "原客經濟分工", "原客之間不只有衝突，更常有買賣與合作。從土地租佃到近代產銷，看兩個族群的經濟往來。", "林本炫", 93843, 1000722498764],
+[86, "2025-08-25", 8, "六君子為什麼能捐出48甲土地？", "捐地興學的美談背後，土地從何而來？逆寫這段故事，把缺席的國家、財團與原住民族找回來。", "張維安", 94131, 1000723429045],
+[87, "2025-09-01", 8, "鹹菜換良田", "幾顆鹹菜就換到一片良田？從東勢傳說談起，還原平埔族人的土地權利，以及離開後仍延續的姻親往來。", "羅烈師", 94383, 1000724378099],
+[88, "2025-09-08", 8, "為什麼有石獅公（南）？", "屏東高樹大路關有三座石獅公。跟著洪馨蘭的研究跳出客家民俗的慣性解釋，認識口社溪流域的族群關係。", "林本炫", 94743, 1000725811529],
+[89, "2025-09-15", 8, "原客知識體系建構之比較", "族群如何說明自己的文化特質？比較原住民與客家的知識體系建構，看客家為何特別難以界定。", "羅烈師", 94951, 1000726891638],
+[90, "2025-09-22", 9, "大伯公信仰", "大伯公不等於臺灣的伯公，而是在東南亞誕生的神明。看大伯公節如何影響各地廟宇與神格的認知。", "林本炫", 95222, 1000727863546],
+[91, "2025-09-29", 9, "客家人比較重視祖先崇拜？", "客家人真的比較重視祖先嗎？從儒家倫理、宗教觀念與社會研究，解開這個印象背後的原因。", "羅烈師", 95586, 1000729490296],
+[92, "2025-10-06", 9, "三獻禮與禮生", "三獻禮並非客家獨有，為何卻成為客家特色？從儀式與禮生，認識傳統地方社會的運作。", "張維安", 95857, 1000730785439],
+[93, "2025-10-13", 9, "客語進入教堂：基督教信仰與客家文化的對話", "客庄為何被稱為「福音的硬土」？看教會如何回應祭祖文化，又怎樣意外成為客語復振的助力。", "羅烈師", 96193, 1000732232895],
+[94, "2025-10-20", 10, "族群博物館的功能與角色", "客家博物館不該只是陳列舊物。談它如何納入地方聲音、鬆動刻板印象，成為不同族群對話的場所。", "林本炫", 96346, 1000732736906],
+[95, "2025-10-27", 10, "客庒發展：以生態博物館為方法", "整個庄頭都可以是博物館，居民就是策展人。以美濃、佳冬等地為例，談如何串起散落的地方記憶。", "張維安", 96587, 1000733684301],
+[96, "2025-11-03", 10, "博物館的靈魂：臺灣客家文化館第一期常設展", "策展人親身回顧臺灣客家文化館首期常設展：兩年多的籌備裡，如何說故事、如何跨領域合作。", "羅烈師", 96834, 1000735026091],
+[97, "2025-11-10", 10, "客發中心第二期常設展", "常設展如何呈現「台灣客家、客家台灣」？從歷史、全球、常民、文化與公民五個面向，走一趟客家旅程。", "張維安", 97138, 1000736088714],
+[98, "2025-11-17", 10, "拼靚", "「拼靚」特展集合公私博物館與收藏者的藏品，把客家放回臺灣整體歷史，拼出多重面貌。", "林本炫", 97682, 1000738078873],
+[99, "2025-11-24", 10, "大阪民博「客家與日本」展", "2024 年，大阪的日本國立民族學博物館推出客家特展。看臺日團隊如何合作，講述另一種東亞關係史。", "羅烈師", 97990, 1000739221597],
+[100, "2025-12-01", 10, "臺北市客家文化主題公園", "早在客委會成立之前，臺北市就有了客家文化會館。從主題公園的建築與地景，看還我母語運動的早期成果。", "張維安", 97989, 1000739217860],
+[101, "2025-12-08", 10, "臺中市的兩座客家文化館", "走訪由舊火車站改造的東勢客家文化園區，以及劉家伙房重建的土牛客家文化館，認識臺中的大埔客家。", "林本炫", 98316, 1000740573350],
+[102, "2025-12-15", 10, "新北市客家文化園區", "園區位在 1895 年隆恩埔戰役的舊戰場，建築融合圓樓與圍龍屋。來看新北客家的移墾故事與展示創意。", "張維安", 98275, 1000740365045],
+[103, "2025-12-22", 10, "2023年世界客家博覽會前導展：總統府特展", "把客家帶進總統府展出，有什麼意義？回顧世客博前導展的策展過程，以及從臺灣走向世界的三段敘事。", "林本炫", 98863, 1000742561509],
+[104, "2025-12-29", 10, "2025年回顧從：客家文化韌性的生成與形塑", "回顧第二年的五大議題：全球客家、社區、族群關係、信仰與文化展示，重新思考什麼是「客家特質」。", "羅烈師", 99050, 1000743046558],
+[105, "2026-01-05", 11, "陳運棟：台灣客家知識體系的先行者及其知識典範轉移", "從編修族譜到寫下《客家人》，陳運棟的觀點由中原正統轉向在地形成，也映照了台灣客家研究的轉變。", "張維安", 99337, 1000743805212],
+[106, "2026-01-12", 11, "尹章義：小廟翻出客家史", "一座新莊小廟藏著被遺忘的線索。尹章義從廣福宮廟史，推論早期客家人曾與其他祖籍人群混居，後來才遷離。", "羅烈師", 99572, 1000744805814],
+[107, "2026-01-19", 11, "莊英章教授的客家研究範式與貢", "莊英章主持四溪計畫，也參與日治戶口資料的數位化。看他如何結合人口數據與契約文書，研究客家與童養媳。", "張維安", 99834, 1000745731666],
+[108, "2026-01-26", 11, "施添福：客家研究者不能不先弄懂「客家」", "地域社會、人文地理區、客家形成：透過三個關鍵概念，認識施添福對臺灣客家研究的理論貢獻。", "羅烈師", 100106, 1000746682842],
+[109, "2026-02-02", 11, "柯志明：臺灣族群現象根源於清代族群政治", "番界不只劃分地理，也牽動族群政治。從《番頭家》與《熟番與奸民》，認識柯志明的研究觀點。", "張維安", 100376, 1000747688644],
+[110, "2026-02-09", 11, "史料見證歷史：吳教授在臺灣開發史與客家研究之學術貢獻", "吳學明解讀金廣福古文書，還原閩粵合資如何轉為客家獨力經營，也從義民信仰追索客家遷移。", "羅烈師", 100641, 1000748896787],
+[111, "2026-02-16", 11, "朱一貴事件前後客家身份大不同", "朱一貴事件前後，「客家」的身份有何不同？透過李文良的著作，回到清代南臺灣的移墾與定居現場。", "羅烈師", 100855, 1000749959274],
+[112, "2026-02-23", 11, "塑造客家：國家權力、知識階層與身份認同的歷史", "六堆的嘗會與祠堂凝聚了地方力量，國家與知識階層也參與形塑認同。看客家身份如何隨時代移動。", "張維安", 100734, 1000750998608],
+[113, "2026-03-02", 11, "林正慧：國家形塑客家", "從單純的方言認同，到戰後的中原客家，再到 1980 年代的在地認同。看林正慧梳理國家如何形塑客家。", "羅烈師", 101390, 1000752483532],
+[114, "2026-03-09", 11, "鍾壬壽：台灣客家風土誌開山祖師", "鍾壬壽的《六堆客家鄉土誌》率先把六堆視為整體。看他如何書寫沿河墾殖、忠義亭與「忠勇」精神。", "張維安", 101543, 1000753994512],
+[115, "2026-03-16", 11, "黃榮洛：渡台悲歌與客家移民文學的先驅", "黃榮洛發掘《渡臺悲歌》等民間文獻，讓先民渡海的路線、物價與艱辛，甚至再往南洋的故事重見天日。", "張維安", 101941, 1000755560399],
+[116, "2026-03-23", 11, "楊鏡汀：翻開北埔事件真相的校長", "出身橫山大山背的楊鏡汀，既是校長，也是文史研究者。認識他一生最受推崇的北埔事件研究。", "羅烈師", 102119, 1000756749943],
+[117, "2026-03-30", 11, "羅肇錦：客家話的根源是南方畲瑤語言", "客家話的根源在南方嗎？認識出身銅鑼的羅肇錦，以及他的語言研究和數十年復育母語的志業。", "羅烈師", 102464, 1000758200742],
+[118, "2026-04-06", 11, "戴寶村：臺灣為主體的客家史", "臺灣史學者戴寶村有「客底」的家族背景。看他如何以臺灣為主體，參與客家歷史的研究與書寫。", "羅烈師", 102604, 1000759656055],
+[119, "2026-04-13", 11, "黃卓權：跨時代貨殖家黃南球的解碼人", "跟著黃卓權認識黃南球與「廣泰成墾號」，看一位地方強人如何把武力轉為財富、聲望與政治資本。", "張維安", 103149, 1000761923761],
+[120, "2026-04-20", 11, "徐正光：知識份子的社會實踐典範", "徐正光從社會學研究走入族群政策，晚年又回到地方。看一位知識份子如何用一生實踐對客家的關懷。", "張維安", 103224, 1000762385961],
+[121, "2026-04-27", 11, "蕭新煌：台灣客家研究的關鍵推手", "從客家運動、客家電視台到東南亞與全球研究，認識蕭新煌如何推動客家研究的制度化與典範轉移。", "羅烈師", 103503, 1000763796987],
+[122, "2026-05-04", 11, "王甫昌：臺灣客家的想像從1980年代開始", "「四大族群」是怎麼被想像出來的？透過王甫昌的研究，理解客家認同背後的政治與社會動力。", "羅烈師", 103776, 1000766036645],
+[123, "2026-05-11", 11, "劉還月：走入田野的常民文化實踐者", "劉還月不在學院裡，卻以田野、出版與工具書影響客家研究。認識他筆下的移墾、民俗與「新个客家人」。", "張維安", 103928, 1000767181472],
+[124, "2026-05-18", 11, "黃鼎松：走出文史大道", "當過教師與校長的黃鼎松，長年踏查苗栗的史蹟與山水。認識這位用文字保存地方記憶的文史工作者。", "羅烈師", 104321, 1000768385247],
+[125, "2026-05-25", 12, "橋本萬太郎：客語地理類型學的開拓者", "橋本萬太郎結合理論、文獻與田野，提出語言地理類型學。認識他如何指認客語特徵、解釋漢語演變。", "羅烈師", 104604, 1000769477531],
+[126, "2026-06-01", 12, "植松明石：宗族中的女性靈力", "植松明石是戰後日本代表性的女性人類學家。從她細膩的觀察出發，看見宗族裡女性的靈力與位置。", "羅烈師", 104768, 1000770565899],
+[127, "2026-06-08", 12, "末成道男（Michio Suenari）的苗栗客庄研究", "末成道男走進苗栗五湖村，發現祭祀圈並非固定不變。看人們如何彈性組合，形成流動的信仰網絡。", "張維安", 105034, 1000771674924],
+[128, "2026-06-15", 12, "中川學(Nakagawa Manabu)的客家史觀：「真實」與「事實」的定位", "中川學主張區分主觀認同的「真實」與可驗證的「事實」。看他如何用跨學科方法，重新檢視客家史。", "張維安", 105381, 1000772795282],
+[129, "2026-06-22", 12, "瀨川昌久：客家人其實是一種「選擇」", "族群邊界可以是選擇的結果。瀨川昌久比較客家與畬族，把族譜看成人們爭取地位與資源的文化工具。", "張維安", 105662, 1000773724471],
+[130, "2026-06-29", 12, "渡邊欣雄（Yoshio Watanabe）的客家研究：從六堆客庄到中華文明", "渡邊欣雄透過跨區域、跨族群的比較，提出「假構」理論，並把客家放進中華文明的層次來理解。", "張維安", 105917, 1000774685459],
+[131, "2026-07-06", 12, "堀江俊一：姻族是不可忽視的！", "堀江俊一自 1982 年起長期走訪新竹關西。看他如何從親屬與姻親關係，記錄客家社會數十年的變遷。", "羅烈師", 106193, 1000775636414],
+[132, "2026-07-13", 12, "三位日本學者的客家印象拼圖", "三位日本學者合寫的客家入門書，一邊拼出整體形象，一邊又拆解它，正好成為反思刻板印象的起點。", "羅烈師", 106455, 1000776584026],
+[133, "2026-07-20", 12, "高木桂藏：客家驅動整個中國", "高木桂藏主張不懂客家就不懂中國，書也賣得很好。本集分析這種說法為何動人，又反映了哪些常識想像。", "張維安", 106722, 1000777546528],
+[134, "2026-07-27", 12, "菊池秀明眼中的客家：越境與生存策略", "菊池秀明從太平天國看廣西的貧困客家，談他們如何以越境和信仰求生，又為何走向排他的正統觀。", "張維安", 106978, 1000778531720],
+[135, "2026-08-03", 12, "戴國煇：境界人的獨白", "戴國煇的一生橫跨日治臺灣、日本與民主化後的臺灣。看他如何從邊緣位置，尋找不被政治淹沒的臺灣史。", "羅烈師", 107253, 1000779679275],
+[136, "2026-08-10", 12, "鍾清漢 倡議客家與多元文化", "旅日學者鍾清漢從教育社會學出發，把客家放進東亞漢字文化圈，並創辦協會與期刊推動跨國研究。", "張維安", 107518, 1000781960042],
+[137, "2026-08-17", 13, "巴博德眼中的客家：宗族萎縮的打鐵村", "巴博德在屏東打鐵村發現，早期居民靠的是同鄉、鄰里與姻親，而非強大宗族，挑戰了漢人社會的既定印象。", "張維安", 107783, 1000783852040],
+[138, "2026-08-24", 13, "孔邁隆：菸業塑造了美濃的大家庭", "美濃為何曾有許多大家庭？孔邁隆指出，菸葉採收與烘焙需要大量人力，經濟需求正是維繫大家庭的關鍵。", "羅烈師", 108054, 1000785533919],
+[139, "2026-08-31", 13, "葛伯納：臺灣離農入城的最初觀察", "葛伯納的《小龍村》記錄了 1960 年代農村面對工業化的最初轉變。認識這位研究臺灣社會的先行者。", "羅烈師", 108301, 1000786967083],
+[140, "2026-09-07", 13, "武雅士眼中的客家與閩南：淺層文化邊界與深層制度共性", "閩客的差別真有那麼大嗎？武雅士用歷史人口資料比較兩者，發現許多行為無法單靠族群文化來解釋。", "張維安", 108561, 1000788289991],
+[141, "2026-09-14", 13, "葛希芝：勞動階級與女性的觀察者", "當多數人類學家走進農村，葛希芝卻走向夜市與工廠。看她如何觀察臺灣都市的勞工、小販與基層女性。", "羅烈師", 108825, 1000789547010],
+[142, "2026-09-21", 13, "郭思嘉筆下的香港崇謙堂客家基督徒", "香港崇謙堂的居民既是客家人，也是基督徒。看郭思嘉如何剖析他們調和信仰、祭祖與族群認同。", "張維安", 109103, 1000790924911],
+[143, "2026-09-28", 13, "梁肇庭：客家形成史的大區理論", "梁肇庭把客家放進大區經濟與人口移動中觀察。透過他的遺著，重新理解十九世紀客家認同的形成。", "羅烈師", 109199, 1000792013615],
+[144, "2026-10-05", 13, "客庄大規模田野調查的先驅", "勞格文召集六十九位地方學者，走遍閩西、贛南與粵東、粵北，為傳統客家社會留下豐富的田野紀錄。", "羅烈師", 109637, 1000793234877],
+[145, "2026-10-12", 13, "柯雪潤：布賴客家的文化內容與認同形式", "馬來西亞布賴是因採礦而生的客家村落。柯雪潤從日常習慣與婦女會，看文化如何在生活中代代相傳。", "張維安", 109884, 1000795939991],
+[146, "2026-10-19", 13, "客家人在印尼邦加島--Mary S. Heidhues的研究", "邦加島的客家礦工如何從移民變成定居社群？透過 Heidhues 的研究，了解公司組織、錫礦與跨族通婚。", "張維安", 110188, 1000797181185],
+[147, "2026-10-26", 14, "蔡靜芬：西婆羅洲客家社會及其宇宙觀", "跟著蔡靜芬走進西婆羅洲，從婚姻、性別與親屬，到「煞」與「抹到」，認識當地客家人的宇宙觀。", "張維安", 110454, 1000798304250],
+[148, "2026-11-02", 14, "周丹尼：砂拉越與東帝汶客家研究", "歷史學者周丹尼長期關注東南亞華人移民。隨他的研究前往砂拉越與東帝汶，看客家離散社群的變遷。", "羅烈師", 110610, 1000799393431],
+[149, "2026-11-09", 14, "Mary S. Erbaug論客悖論與公共沉默", "客家人在革命與政治高層中比例很高，公共歷史卻少有人提起。看 Erbaugh 如何解釋這道「客家悖論」。", "張維安", 110958, 1000800751857],
+[150, "2026-11-16", 14, "柯蔚南：客語起源的畲客層次論", "客語從何而來？認識美國語言學者柯蔚南，以及他運用對音文獻、傳教士拼音追索畲客語歷史的方法。", "羅烈師", 111220, 1000802257469],
+[151, "2026-11-23", 14, "歐愛玲(Ellen Oxfeld）的印度加爾各答客家研究", "在加爾各答經營皮革業的客家人，如何面對外界的偏見？看歐愛玲記錄他們的家庭、信念與二次移民。", "張維安", 111400, 1000803579346],
+[152, "2026-11-30", 14, "廖玉嬋：全球化下的客家認同", "什麼是「客家性」？廖玉嬋結合親身經驗、訪談與文本，檢視十七種常見標籤，提出彈性的客家認同。", "林本炫", 111758, 1000804848253],
+[153, "2026-12-07", 14, "黃賢強：東南亞華人社會與客家", "黃賢強的研究橫跨中國近代史、海外華人史與客家研究。認識他的學術歷程，以及主編叢書的影響。", "羅烈師", 112014, 1000806160392],
+[154, "2026-12-14", 14, "沙巴客家移民之歷史移殖與轉化", "1881 年起，客家人陸續前往沙巴開墾。從教會牽線、家眷移居到橡膠種植，看客語如何成為當地通行語。", "張維安", 112289, 1000807413246]
+];
+const $=i=>document.getElementById(i),river=$('river'),track=$('track'),stage=$('stage'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=s=>{const[y,m,d]=s.split('-');return Date.UTC(y,m-1,d)/864e5};
+const D0=day('2024-01-01'),D1=day('2026-12-31');
+let flip=false,px=14,pos=[],cur=-1,q='',card=null,stem=null,W=0,offX=0;
+const PAD=24,X=d=>PAD+(flip?D1-d:d-D0)*px;
+const names=E.map(e=>`${e[1].replaceAll('-','/')} EP${e[0]} ${e[3]}`),radio=e=>`https://www.hakkaradio.org.tw/program/play/id/400/audioId/${e[6]}`,apple=e=>`https://podcasts.apple.com/tw/podcast/id1724164177?i=${e[7]}`;
+
+track.innerHTML=E.map((e,i)=>`<button class="p" data-i="${i}" style="--c:${T[e[2]][3]}" aria-label="${esc(names[i])}"><b>${T[e[2]][2]}</b>${esc(e[3])}<i>${e[0]}</i></button>`).join('')+'<div class="axis" id="axis"></div>';
+const B=[...track.querySelectorAll('.p')];
+
+function layout(){
+  const H=stage.clientHeight,rowH=50,n=Math.max(3,Math.floor((H-62-78)/rowH)),w=B.map(b=>b.offsetWidth);
+  const order=E.map((_,i)=>i);if(flip)order.reverse();
+  const top0=16;
+  // 放寬時間比例，直到每個泡泡都能放在自己的播出日期上
+  for(px=9;px<60;px+=.5){
+    const end=Array(n).fill(-1e9);let ok=true,last=0;
+    for(const[k,i]of order.entries()){
+      const x=X(day(E[i][1])),free=[];
+      for(let r=0;r<n;r++)if(end[r]+14<=x)free.push(r);
+      if(!free.length){ok=false;break}
+      const c=free.filter(r=>Math.abs(r-last)>1),f=c.length?c:free,r=f[(k*7+3)%f.length];
+      end[r]=x+w[i];last=r;pos[i]={x,y:top0+r*rowH,w:w[i]};
+    }
+    if(ok)break;
+  }
+  W=Math.max(PAD*2+(D1-D0)*px,...pos.map(p=>p.x+p.w+PAD));
+  track.style.width=W+'px';
+  B.forEach((b,i)=>{b.style.left=pos[i].x-14+'px';b.style.top=pos[i].y+'px'});
+  let a='';
+  T.forEach((t,k)=>{const s=E.filter(e=>e[2]==k),d0=day(s[0][1]),d1=k+1<T.length?day(E.find(e=>e[2]==k+1)[1]):D1+1;
+    const x0=Math.min(X(d0),X(d1)),x1=Math.max(X(d0),X(d1));a+=`<div class="th" style="--c:${t[3]};left:${x0}px;width:${x1-x0}px"><span>${t[1]}</span></div>`});
+  for(let y=2024;y<2027;y++)for(let m=1;m<13;m++){const d=flip?Date.UTC(y,m,1)/864e5:Date.UTC(y,m-1,1)/864e5;
+    a+=`<div class="mo${m==(flip?12:1)?' y':''}" style="left:${X(d)}px">${m==(flip?12:1)?y+' 年 ':''}${m} 月</div>`}
+  E.forEach(e=>a+=`<div class="dot" style="left:${X(day(e[1]))}px"></div>`);
+  $('axis').innerHTML=a;
+}
+function move(x,smooth=true){river.scrollTo({left:x,behavior:smooth&&!calm?'smooth':'auto'})}
+function centre(){const d=(river.scrollLeft+river.clientWidth/2-PAD)/px;return Math.max(D0,Math.min(D1,flip?D1-d:D0+d))}
+function onScroll(){
+  const max=river.scrollWidth-river.clientWidth,s=river.scrollLeft,f=max?s/max:0;
+  ['s1','s2','s3'].forEach((id,k)=>{const el=$(id);el.style.transform=`translateX(${-(el.clientWidth-stage.clientWidth)*f*[.25,.6,1][k]}px)`});
+  const c=new Date(centre()*864e5),y=c.getUTCFullYear();
+  $('now').textContent=`${y} 年 ${c.getUTCMonth()+1} 月`;
+  document.querySelectorAll('#years button').forEach(b=>b.setAttribute('aria-current',b.dataset.y==y));
+  $('win').style.left=s/river.scrollWidth*100+'%';$('win').style.width=river.clientWidth/river.scrollWidth*100+'%';
+  $('prev').disabled=s<2;$('next').disabled=s>max-2;
+}
+let tick=0;river.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(onScroll)});
+
+function close(focus){if(cur<0)return;B[cur].classList.remove('on');card?.remove();stem?.remove();card=stem=null;if(focus)B[cur].focus({preventScroll:true});cur=-1;
+  if(location.hash.startsWith('#ep-'))history.replaceState(null,'',location.pathname+location.search)}
+function open(i,smooth=true,hash=true){
+  close();cur=i;const e=E[i],t=T[e[2]],p=pos[i],d=new Date(day(e[1])*864e5);
+  B[i].classList.add('on');
+  card=document.createElement('article');card.id='card';card.style.setProperty('--c',t[3]);
+  const older=flip?'→':'←',newer=flip?'←':'→',L=`<button data-s="-1" ${i?'':'disabled'}>${flip?'':older+' '}上一集${flip?' '+older:''}</button>`,R=`<button data-s="1" ${i<E.length-1?'':'disabled'}>${flip?newer+' ':''}下一集${flip?'':' '+newer}</button>`;
+  card.innerHTML=`<header><span>${t[1]}</span><button data-x aria-label="關閉">×</button></header><div><strong>${esc(e[3])}</strong><p>EP${String(e[0]).padStart(2,'0')}，${d.getUTCFullYear()} 年 ${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日（週${'日一二三四五六'[d.getUTCDay()]}）播出<br>主持：${e[5]}</p><p class="in">${esc(e[4])}</p><nav><a class="play" href="${radio(e)}" target="_blank" rel="noopener">收聽這一集</a><a href="${apple(e)}" target="_blank" rel="noopener">Apple Podcasts</a></nav></div><footer>${flip?R+L:L+R}</footer>`;
+  track.append(card);
+  const H=stage.clientHeight-62,cw=card.offsetWidth,ch=card.offsetHeight,below=p.y+48;
+  const left=Math.max(8,Math.min(p.x-14,W-cw-8));
+  card.style.left=left+'px';card.style.top=(below+ch<H?below:p.y-ch-10>=4?p.y-ch-10:Math.max(4,H-ch-6))+'px';
+  if(!(below+ch<H)&&p.y-ch-10<4)card.style.left=Math.max(8,Math.min(left+60,W-cw-8))+'px';
+  stem=document.createElement('div');stem.className='stem';stem.style.left=p.x-1+'px';stem.style.top=p.y+38+'px';track.append(stem);
+  const l=parseFloat(card.style.left),v=river.clientWidth;
+  if(l<river.scrollLeft+8||l+cw>river.scrollLeft+v-8||!smooth)move(l-Math.max(12,(v-cw)/2),smooth);
+  if(hash)history.replaceState(null,'','#ep-'+e[0]);
+}
+let down=null,moved=false;
+river.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType=='mouse'&&e.button==0&&!e.target.closest('#card'))down={x:e.clientX,s:river.scrollLeft}});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;if(Math.abs(dx)>5){moved=true;river.classList.add('drag')}if(moved)river.scrollLeft=down.s-dx});
+addEventListener('pointerup',()=>{down=null;river.classList.remove('drag')});
+river.addEventListener('dragstart',e=>e.preventDefault());
+river.addEventListener('click',e=>{
+  if(moved){moved=false;return}
+  const s=e.target.closest('[data-s]');
+  if(s){const k=+s.dataset.s;open(cur+k);(card.querySelector(`[data-s="${k}"]:not(:disabled)`)||card.querySelector('[data-x]')).focus({preventScroll:true});return}
+  if(e.target.closest('[data-x]'))return close(true);
+  if(e.target.closest('#card'))return;
+  const b=e.target.closest('.p');b?(+b.dataset.i==cur?close():open(+b.dataset.i)):close()});
+addEventListener('keydown',e=>{if(e.key=='Escape')close(true)});
+$('prev').onclick=()=>move(river.scrollLeft-river.clientWidth*.8);
+$('next').onclick=()=>move(river.scrollLeft+river.clientWidth*.8);
+
+const first=f=>{const s=E.map((e,i)=>i).filter(i=>f(E[i]));return flip?s[s.length-1]:s[0]};
+const jump=i=>{close();move(pos[i].x-PAD-14)};
+$('years').innerHTML=[2024,2025,2026].map(y=>`<button data-y="${y}">${y}</button>`).join('');
+$('years').onclick=e=>{const y=e.target.dataset.y;if(y)jump(first(e=>e[1].startsWith(y)))};
+function mini(){const o=T.map((_,k)=>k);if(flip)o.reverse();
+  $('mini').innerHTML=o.map(k=>`<button data-t="${k}" title="${T[k][1]}" aria-label="${T[k][1]}" style="--c:${T[k][3]};flex:${E.filter(e=>e[2]==k).length} 1 0"><span>${T[k][2]}</span></button>`).join('')+'<div id="win"></div>'}
+$('mini').onclick=e=>{const b=e.target.closest('[data-t]');if(b)jump(first(e=>e[2]==b.dataset.t))};
+const nums='一二三四五六七八九十'.split(''),big=Math.max(...T.map((_,k)=>E.filter(e=>e[2]==k).length));
+$('bars').innerHTML=[2024,2025,2026].map(y=>`<h3>${y} 年</h3>`+T.map((t,k)=>{if(t[0]!=y)return'';const n=E.filter(e=>e[2]==k).length;return`<button data-t="${k}" style="--c:${t[3]}"><span>${t[1]}</span><i style="width:${n/big*100}%"></i><em>${n} 集</em></button>`}).join('')).join('');
+$('bars').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;stage.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});jump(first(e=>e[2]==b.dataset.t))};
+
+let found=[],at=-1;
+function search(v){q=v.trim().toLowerCase();at=-1;
+  found=q?E.map((e,i)=>i).filter(i=>(names[i]+' '+T[E[i][2]][1]+' '+E[i][4]+' '+E[i][5]).toLowerCase().replaceAll('臺','台').includes(q.replaceAll('臺','台'))):[];
+  const s=new Set(found);B.forEach((b,i)=>b.classList.toggle('dim',!!q&&!s.has(i)));
+  $('hits').textContent=q?(found.length?found.length+' 集':'沒有符合'):''}
+$('q').oninput=e=>{search(e.target.value);close();if(found.length)jump(flip?found[found.length-1]:found[0])};
+$('find').onsubmit=e=>{e.preventDefault();if(!found.length)return;const f=flip?[...found].reverse():found;at=(at+1)%f.length;open(f[at],false);$('hits').textContent=`${at+1}／${f.length}`};
+function setFlip(v){const d=centre(),c=cur;close();flip=v;$('flip').textContent=flip?'改為由舊到新':'改為由新到舊';$('flip').setAttribute('aria-pressed',flip);mini();layout();c>=0?open(c,false):move(X(d)-river.clientWidth/2,false);onScroll()}
+$('flip').onclick=()=>setFlip(!flip);
+
+mini();layout();onScroll();
+const fromHash=()=>{const m=location.hash.match(/^#ep-(\d+)$/),i=m?E.findIndex(e=>e[0]==m[1]):-1;if(i>=0&&i!=cur)open(i,false,false)};
+fromHash();addEventListener('hashchange',fromHash);
+function redo(){const d=centre(),c=cur,start=river.scrollLeft<2;close();layout();c>=0?open(c,false):move(start?0:X(d)-river.clientWidth/2,false);onScroll()}
+let lw=stage.clientWidth,lh=stage.clientHeight,tm;
+const ro=new ResizeObserver(()=>{if(stage.clientWidth==lw&&Math.abs(stage.clientHeight-lh)<60)return;lw=stage.clientWidth;lh=stage.clientHeight;clearTimeout(tm);tm=setTimeout(redo,120)});ro.observe(stage);
+document.fonts?.ready.then(redo);
+}</script>
+</body></html>
